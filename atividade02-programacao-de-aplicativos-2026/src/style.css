@@ -1,0 +1,166 @@
+:root {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #1d2338;
+  background: #f2f3fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.largura {
+  width: min(70rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.cabecalho {
+  background: #21184b;
+  color: #fff;
+  padding: 2.25rem 0 3.75rem;
+}
+
+.instituicao {
+  margin: 0 0 0.4rem;
+  color: #c4b5fd;
+  font-weight: 750;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.5rem 0 2rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.painel {
+  padding: 1.4rem;
+  border: 1px solid #dcddef;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 24px #21184b0a;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.campo-inteiro {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border-radius: 0.55rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #a5a7bd;
+  background: #fafaff;
+  color: inherit;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  background: #5936ae;
+  color: #fff;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #44258d;
+}
+
+:focus-visible {
+  outline: 3px solid #7447d1;
+  outline-offset: 2px;
+}
+
+#mensagem {
+  margin: 0.75rem 0 0;
+}
+
+#mensagem:empty {
+  display: none;
+}
+
+#lista-oficinas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.acoes-formulario button {
+  width: auto;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+@media (max-width: 740px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .campos {
+    grid-template-columns: 1fr;
+  }
+}

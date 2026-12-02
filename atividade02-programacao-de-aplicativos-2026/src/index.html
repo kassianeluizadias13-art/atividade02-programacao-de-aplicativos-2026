@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mural de Oficinas | SENAI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="largura">
+            <p class="instituicao">SENAI</p>
+            <h1>Mural de Oficinas</h1>
+        </div>
+    </header>
+
+    <main class="largura">
+        <section class="painel" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Cadastrar oficina</h2>
+
+            <div class="campos">
+                <div class="campo-inteiro">
+                    <label for="nome">Nome da oficina</label>
+                    <input id="nome" type="text" placeholder="Ex.: Introdução à impressão 3D">
+                </div>
+
+                <div>
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria">
+                        <option value="">Selecione</option>
+                        <option>Tecnologia</option>
+                        <option>Design</option>
+                        <option>Gestão</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="vagas">Número de vagas</label>
+                    <input id="vagas" type="number" min="1" step="1" placeholder="Ex.: 15">
+                </div>
+
+                <div>
+                    <label for="data">Data da oficina</label>
+                    <input id="data" type="date">
+                </div>
+
+                <div>
+                    <label for="turno">Turno</label>
+                    <select id="turno">
+                        <option value="">Selecione</option>
+                        <option>Manhã</option>
+                        <option>Tarde</option>
+                        <option>Noite</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="carga-horaria">Carga horária (horas)</label>
+                    <input id="carga-horaria" type="number" min="1" step="1" placeholder="Ex.: 4">
+                </div>
+
+                <div class="campo-inteiro">
+                    <label for="descricao">Descrição (opcional)</label>
+                    <textarea id="descricao" rows="3" placeholder="O que será feito na oficina?"></textarea>
+                </div>
+            </div>
+
+            <div class="acoes-formulario">
+                <button id="botao-cadastrar" type="button">Cadastrar oficina</button>
+                <button id="botao-cancelar" type="button" class="secundario" hidden>Cancelar edição</button>
+            </div>
+            <p id="mensagem" role="status"></p>
+        </section>
+
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Oficinas cadastradas</h2>
+           
+        </section>
+    </main>
+
+    
+</body>
+</html>
