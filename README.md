@@ -121,20 +121,32 @@ btnCadastrar.addEventListener("click", () => {
   let cargaHoraria = document.getElementById("carga-horaria").value;
   let descricao = document.getElementById("descricao").value;
 
+
+   let novoId;
+
+if (editar === -1) {
+    novoId = id;
+    id++;
+} else {
+    novoId = oficinas[editar].id;
+    
   if (
     nome && categoria && turno && vagas &&
     data && cargaHoraria && descricao
   ) {
 
-    let novoCadastro = {
-      id: editar === -1 ? id++ : oficinas[editar].id,
-      nome: nome,
-      categoria: categoria,
-      vagas: vagas,
-      data: data,
-      turno: turno,
-      cargaHoraria: cargaHoraria,
-      descricao: descricao
+    let novoCadastro = { let novoCadastro = {
+    id: novoId,
+    nome: nome,
+    categoria: categoria,
+    vagas: vagas,
+    data: data,
+    turno: turno,
+    cargaHoraria: cargaHoraria,
+    descricao: descricao
+};
+  
+
     };
 
     if (editar === -1) {
