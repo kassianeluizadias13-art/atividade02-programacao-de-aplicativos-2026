@@ -44,3 +44,162 @@ Cada oficina deve ter um ID único e armazenar nome, categoria, data, turno, nú
 `Editar` - Ao clicar em Editar, carregue os dados da oficina no formulário. Ao salvar, valide os campos e atualize o registro existente, mantendo seu ID. Cancelar edição deve limpar o formulário e voltar ao modo de cadastro sem aplicar as alterações.
 
 `Excluir` - Ao clicar em Excluir, solicite confirmação. Se a exclusão for confirmada, remova apenas a oficina selecionada e atualize os cards.
+
+-------------------------------
+
+let oficinas = [
+  {
+    id: 1,
+    nome: "Introdução à impressão 3D",
+    categoria: "Tecnologia",
+    vagas: 12,
+    data: "2026-12-08",
+    turno: "Manhã",
+    cargaHoraria: 4,
+    descricao: "Prepare um modelo simples para impressão.",
+  },
+  {
+    id: 2,
+    nome: "Prototipagem de interfaces",
+    categoria: "Design",
+    vagas: 18,
+    data: "2026-12-10",
+    turno: "Noite",
+    cargaHoraria: 3,
+    descricao: "Esboce as telas de um aplicativo.",
+  },
+];
+
+let id = 3;
+let editar = -1;
+
+
+// READ - MOSTRAR
+function mostrar() {
+
+  const listarOficina = document.getElementById("lista-oficinas");
+
+  listarOficina.innerHTML = "";
+
+  for (let i = 0; i < oficinas.length; i++) {
+
+    let oficina = oficinas[i];
+
+    listarOficina.innerHTML += `
+      <ul>
+        <div class="nome">${oficina.nome}</div>
+        <span class="categoria">${oficina.categoria}</span>
+        <div class="data">${oficina.data}</div>
+        <p>${oficina.descricao}</p>
+        <p>Vagas: ${oficina.vagas}</p>
+        <p>Turno: ${oficina.turno}</p>
+        <p>Carga horária: ${oficina.cargaHoraria}</p>
+
+        <button onclick="deletar(${i})">
+          Deletar
+        </button>
+
+        <button onclick="prepararEdicao(${i})">
+          Atualizar
+        </button>
+      </ul>
+    `;
+  }
+}
+
+
+// CREATE - CADASTRAR
+const btnCadastrar = document.getElementById("botao-cadastrar");
+
+btnCadastrar.addEventListener("click", () => {
+
+  let nome = document.getElementById("nome").value;
+  let categoria = document.getElementById("categoria").value;
+  let turno = document.getElementById("turno").value;
+  let vagas = document.getElementById("vagas").value;
+  let data = document.getElementById("data").value;
+  let cargaHoraria = document.getElementById("carga-horaria").value;
+  let descricao = document.getElementById("descricao").value;
+
+  if (
+    nome && categoria && turno && vagas &&
+    data && cargaHoraria && descricao
+  ) {
+
+    let novoCadastro = {
+      id: editar === -1 ? id++ : oficinas[editar].id,
+      nome: nome,
+      categoria: categoria,
+      vagas: vagas,
+      data: data,
+      turno: turno,
+      cargaHoraria: cargaHoraria,
+      descricao: descricao
+    };
+
+    if (editar === -1) {
+
+      oficinas.push(novoCadastro);
+
+      alert("Oficina cadastrada!");
+
+    } else {
+
+      oficinas[editar] = novoCadastro;
+
+      editar = -1;
+
+      alert("Oficina atualizada!");
+    }
+
+    document.getElementById("nome").value = "";
+    document.getElementById("categoria").value = "";
+    document.getElementById("turno").value = "";
+    document.getElementById("vagas").value = "";
+    document.getElementById("data").value = "";
+    document.getElementById("carga-horaria").value = "";
+    document.getElementById("descricao").value = "";
+
+    mostrar();
+
+  } else {
+
+    alert("Preencha todos os campos!");
+
+  }
+
+});
+
+
+
+function prepararEdicao(i) {
+
+  let oficina = oficinas[i];
+
+  document.getElementById("nome").value = oficina.nome;
+  document.getElementById("categoria").value = oficina.categoria;
+  document.getElementById("turno").value = oficina.turno;
+  document.getElementById("vagas").value = oficina.vagas;
+  document.getElementById("data").value = oficina.data;
+  document.getElementById("carga-horaria").value = oficina.cargaHoraria;
+  document.getElementById("descricao").value = oficina.descricao;
+
+  editar = i;
+
+}
+
+
+
+
+function deletar(i) {
+
+  oficinas = oficinas.filter((oficina, indice) => {
+    return indice !== i;
+  });
+
+  mostrar();
+}
+
+
+mostrar();
+
